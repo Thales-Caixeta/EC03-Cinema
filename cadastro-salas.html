@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cadastro de Salas • EC03 Cinema</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+    <main class="container">
+      <h1>Cadastro de Salas</h1>
+
+      <form id="form-sala" class="card form">
+        <label
+          >Nome da Sala
+          <input type="text" id="nomeSala" required />
+        </label>
+        <label
+          >Capacidade
+          <input type="number" id="capacidade" min="1" required />
+        </label>
+        <label
+          >Tipo
+          <select id="tipoSala" required>
+            <option value="">Selecione</option>
+            <option>2D</option>
+            <option>3D</option>
+            <option>IMAX</option>
+          </select>
+        </label>
+        <button type="submit" class="btn">Salvar Sala</button>
+      </form>
+
+      <section class="card">
+        <h2>Salas cadastradas</h2>
+        <div id="lista-salas" class="list"></div>
+      </section>
+    </main>
+
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/salas.js"></script>
+  </body>
+</html>

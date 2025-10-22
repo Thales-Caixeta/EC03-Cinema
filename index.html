@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>EC03 • Cinema</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+
+    <main class="container">
+      <section
+        class="hero"
+        style="
+          background-image: linear-gradient(
+              180deg,
+              rgba(0, 0, 0, 0.55) 0%,
+              rgba(0, 0, 0, 0.75) 60%,
+              rgba(0, 0, 0, 0.95) 100%
+            ),
+            url('assets/img/hero.jpg');
+        "
+      >
+        <div class="content">
+          <span class="kicker">Experiência estilo cinema</span>
+          <h1>Sistema de Gerenciamento de Cinema</h1>
+          <p>
+            Cadastre filmes, salas e sessões, e realize vendas de ingressos com
+            praticidade — tudo em JavaScript puro usando localStorage.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="sessoes.html">Ver Sessões</a>
+            <a class="btn btn-ghost" href="venda-ingressos.html"
+              >Vender Ingresso</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="grid home-cards">
+        <a class="card link" href="cadastro-filmes.html"
+          ><h3>🎬 Cadastro de Filmes</h3>
+          <p class="small">Título, gênero, classificação e estreia.</p></a
+        >
+        <a class="card link" href="cadastro-salas.html"
+          ><h3>🏟️ Cadastro de Salas</h3>
+          <p class="small">Nome, capacidade e tipo (2D, 3D, IMAX).</p></a
+        >
+        <a class="card link" href="cadastro-sessoes.html"
+          ><h3>🕒 Cadastro de Sessões</h3>
+          <p class="small">Filme + sala + data/hora + preço.</p></a
+        >
+        <a class="card link" href="sessoes.html"
+          ><h3>📅 Sessões Disponíveis</h3>
+          <p class="small">Lista completa com botão “Comprar”.</p></a
+        >
+        <a class="card link" href="venda-ingressos.html"
+          ><h3>🧾 Venda de Ingressos</h3>
+          <p class="small">Cliente, CPF, assento e pagamento.</p></a
+        >
+      </section>
+
+      <footer>EC03 • Cinema — Projeto acadêmico</footer>
+    </main>
+
+    <script src="assets/js/nav.js"></script>
+  </body>
+</html>

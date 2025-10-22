@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cadastro de Filmes • EC03 Cinema</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header id="navbar"></header>
+    <main class="container">
+      <h1>Cadastro de Filmes</h1>
+
+      <form id="form-filme" class="card form">
+        <label
+          >Título
+          <input type="text" id="titulo" required />
+        </label>
+
+        <label
+          >Descrição
+          <textarea id="descricao" rows="3" required></textarea>
+        </label>
+
+        <label
+          >Gênero
+          <select id="genero" required>
+            <option value="">Selecione</option>
+            <option>Ação</option>
+            <option>Aventura</option>
+            <option>Comédia</option>
+            <option>Drama</option>
+            <option>Ficção</option>
+            <option>Terror</option>
+            <option>Romance</option>
+            <option>Animação</option>
+          </select>
+        </label>
+
+        <label
+          >Classificação Indicativa
+          <select id="classificacao" required>
+            <option value="">Selecione</option>
+            <option>Livre</option>
+            <option>10</option>
+            <option>12</option>
+            <option>14</option>
+            <option>16</option>
+            <option>18</option>
+          </select>
+        </label>
+
+        <label
+          >Duração (min)
+          <input type="number" id="duracao" min="1" required />
+        </label>
+
+        <label
+          >Data de Estreia
+          <input type="date" id="estreia" required />
+        </label>
+
+        <button type="submit" class="btn">Salvar Filme</button>
+      </form>
+
+      <section class="card">
+        <h2>Filmes cadastrados</h2>
+        <div id="lista-filmes" class="list"></div>
+      </section>
+    </main>
+
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/filmes.js"></script>
+  </body>
+</html>
