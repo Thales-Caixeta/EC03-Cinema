@@ -1,17 +1,15 @@
-/* === EC03 - Cinema: tema premium dark === */
+/* === EC03 - Cinema: tema premium dark (compatível com Bootstrap) === */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
 
 :root {
   --bg: #0e1117;
   --surface: #121826;
   --elev: #182235;
-  --accent: #f02d3a; /* vermelho “ingresso” */
+  --accent: #f02d3a; /* vermelho ingresso */
   --accent-2: #f8b400; /* dourado */
   --text: #e7ecf3;
   --muted: #9aa4b2;
   --line: #1f2a44;
-  --ok: #4dd07a;
-  --warn: #ffd43b;
   --radius: 14px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
@@ -36,7 +34,7 @@ img {
   display: block;
 }
 
-/* NAVBAR */
+/* NAVBAR (estrutura antiga — mantida p/ compatibilidade) */
 header .nav {
   position: sticky;
   top: 0;
@@ -121,13 +119,6 @@ h3 {
   overflow: hidden;
   margin: 1.2rem 0;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-  background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.55) 0%,
-      rgba(0, 0, 0, 0.75) 60%,
-      rgba(0, 0, 0, 0.95) 100%
-    ),
-    url("../img/hero.jpg") center/cover no-repeat;
   min-height: 54vh;
   display: grid;
   place-items: center;
@@ -156,12 +147,6 @@ h3 {
   color: #cbd5e1;
   margin: 0.4rem auto 1.1rem;
 }
-.ctas {
-  display: flex;
-  gap: 0.6rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
 
 /* BUTTONS */
 .btn {
@@ -173,11 +158,11 @@ h3 {
   cursor: pointer;
 }
 .btn-primary {
-  background: linear-gradient(135deg, #f02d3a 0%, #b51b25 100%);
-  color: #fff;
+  background: linear-gradient(135deg, #f02d3a 0%, #b51b25 100%) !important;
+  border-color: #b51b25 !important;
 }
 .btn-primary:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.08);
 }
 .btn-ghost {
   background: transparent;
@@ -257,10 +242,237 @@ textarea:focus {
   border-radius: 0.5rem;
 }
 
-/* FOOTER */
+/* Footer */
 footer {
   color: var(--muted);
   opacity: 0.9;
   margin: 2rem 0;
   text-align: center;
+}
+
+/* ===== Navbar refinada: alinhamento, divisores e ativo consistente ===== */
+.cinema-nav {
+  background: rgba(14, 17, 23, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #1f2a44;
+}
+.cinema-nav .navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* links com altura e padding iguais */
+.cinema-nav .navbar-nav .nav-link {
+  color: #d9dee7;
+  padding: 0.5rem 0.9rem;
+  line-height: 1;
+  border-radius: 0.5rem;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+/* estado ativo padronizado */
+.cinema-nav .navbar-nav .nav-link.active {
+  color: #fff !important;
+  background: rgba(240, 45, 58, 0.22);
+  border: 1px solid rgba(240, 45, 58, 0.35);
+}
+/* hover uniforme */
+.cinema-nav .navbar-nav .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+/* divisores sutis entre itens */
+.nav-dividers .nav-item + .nav-item {
+  position: relative;
+  margin-left: 0.6rem;
+}
+.nav-dividers .nav-item + .nav-item::before {
+  content: "";
+  position: absolute;
+  left: -0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* === Navbar centralizada (se usar o nav.js centralizado) === */
+.navbar .navbar-collapse {
+  flex-grow: 0;
+} /* evita esticar demais em telas grandes */
+/* ===== HERO aprimorada ===== */
+.hero {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  margin: 1.5rem 0 3rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4rem 1rem;
+  background-position: center center;
+  background-size: cover;
+}
+.hero .content h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.hero .content p {
+  max-width: 720px;
+  color: #e4e7ec;
+  margin: 1rem auto 1.6rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.kicker {
+  display: inline-block;
+  background: rgba(240, 45, 58, 0.2);
+  border: 1px solid rgba(240, 45, 58, 0.4);
+  color: #ffb3b8;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+/* ===== BOXES (home-cards) — layout centrado sem “órfão” ===== */
+.home-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem 1.4rem; /* espaçamento (linhas x colunas) */
+  justify-content: center; /* centraliza cada linha */
+  align-items: stretch;
+  margin-bottom: 2rem;
+}
+
+a.card.link {
+  background: linear-gradient(180deg, #182235 0%, #121826 100%);
+  color: #e9ecf5;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  width: clamp(240px, 24vw, 300px); /* largura fixa/responsiva por card */
+  min-height: 210px;
+  border-radius: 18px;
+}
+
+a.card.link:hover {
+  transform: translateY(-5px);
+  border-color: rgba(240, 45, 58, 0.45);
+  box-shadow: 0 10px 26px rgba(240, 45, 58, 0.22);
+}
+
+a.card.link h3 {
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(18px, 2.3vw, 26px);
+}
+a.card.link p {
+  color: #c9d2e3;
+}
+/* ===== PAGE-HERO (primeiro card com imagem) — contraste e overlay ===== */
+main > section.card:first-of-type {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 22px;
+  border-radius: 16px;
+  color: #eaf1ff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+main > section.card:first-of-type::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* escurece a foto pra o texto aparecer */
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+main > section.card:first-of-type > * {
+  position: relative;
+  z-index: 1;
+}
+main > section.card:first-of-type h1 {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin: 0 0 0.25rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+main > section.card:first-of-type p {
+  color: #cfd6e6;
+  margin: 0;
+}
+
+/* ===== FORMS — 2 colunas no desktop, 1 no mobile; fontes mais claras ===== */
+form.card.form {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr; /* mobile */
+  padding: 24px;
+}
+.form label {
+  color: #cfd6e6; /* texto do rótulo mais visível */
+  font-weight: 600;
+  margin: 0; /* o grid já dá o espaçamento */
+}
+.form textarea {
+  min-height: 120px;
+}
+
+@media (min-width: 992px) {
+  /* desktop */
+  form.card.form {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* botão ocupa a largura toda da grade */
+  form.card.form button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* campos com contraste melhor */
+input,
+select,
+textarea {
+  background: #0f1729;
+  border: 1px solid #263250;
+  color: #e9ecf3;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #8fa0bb;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(240, 45, 58, 0.5);
+  border-color: rgba(240, 45, 58, 0.55);
+}
+
+/* ===== Títulos e listas ===== */
+.card h2 {
+  color: #e9ecf5;
+}
+.list {
+  padding: 8px 4px;
+}
+
+/* ===== Botão principal — mantém largura total dentro do form grid ===== */
+form.card.form .btn-primary {
+  padding: 0.95rem 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* ===== Espaçamento geral das seções internas ===== */
+main.container > .card:not(:first-of-type) {
+  margin-top: 18px;
 }
